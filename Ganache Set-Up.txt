@@ -1,0 +1,172 @@
+
+// ==================== GANACHE SETUP INSTRUCTIONS ====================
+/*
+1. Download and install Ganache: https://www.trufflesuite.com/ganache
+
+2. Create a new workspace or quickstart:
+   - Network ID: 5777 (default)
+   - RPC Server: HTTP://127.0.0.1:7545
+   - Gas Limit: 6721975
+   - Gas Price: 20000000000
+
+3. Note down the private keys from Ganache accounts
+
+4. Use one of the private keys in your wallet creation request
+
+5. Open Metamask Select Network -> Add Custom Network
+
+6. Setup The Custom Network
+
+Network name: Ganache Local
+Default RPC URL: http://127.0.0.1:7545   // go to Readme and find the GANACHE_Url paste it also to the .env
+Chain Id: 1337
+Symbol: ETH
+
+5. Make sure Ganache is running before starting your Node.js server
+
+6. Test endpoints using Postman or similar API testing tool
+*/
+
+
+
+
+// ==================== API USAGE EXAMPLES ====================
+
+// 1. CREATE WALLET
+/*
+POST /api/wallet/create
+Headers: {
+  "Authorization": "Bearer YOUR_JWT_TOKEN",
+  "Content-Type": "application/json"
+}
+Body: {
+  "privateKey": "0x1234567890123456789012345678901234567890123456789012345678901234"
+}
+
+Response: {
+  "message": "Wallet created successfully",
+  "wallet": {
+    "id": "60f7b3b3b3b3b3b3b3b3b3b3",
+    "address": "0xYourWalletAddress",
+    "balance": "10.0",
+    "network": "ganache"
+  }
+}
+*/
+
+// 2. GET WALLET BALANCE
+/*
+GET /api/wallet/balance
+Headers: {
+  "Authorization": "Bearer YOUR_JWT_TOKEN"
+}
+
+Response: {
+  "address": "0xYourWalletAddress",
+  "balance": "10.0",
+  "balanceWei": "10000000000000000000",
+  "network": "ganache",
+  "lastUpdated": "2024-01-01T00:00:00.000Z"
+}
+*/
+
+// 3. SEND ETH
+/*
+POST /api/wallet/send
+Headers: {
+  "Authorization": "Bearer YOUR_JWT_TOKEN",
+  "Content-Type": "application/json"
+}
+Body: {
+  "toAddress": "0xRecipientAddress",
+  "amount": "1.5",
+  "description": "Payment for services"
+}
+
+Response: {
+  "message": "Transaction sent successfully",
+  "transaction": {
+    "hash": "0xTransactionHash",
+    "blockNumber": 12345,
+    "gasUsed": 21000,
+    "from": "0xYourWalletAddress",
+    "to": "0xRecipientAddress",
+    "amount": "1.5",
+    "status": "confirmed"
+  },
+  "newBalance": "8.5"
+}
+*/
+
+// 4. GET TRANSACTION HISTORY
+/*
+GET /api/wallet/transactions?page=1&limit=10
+Headers: {
+  "Authorization": "Bearer YOUR_JWT_TOKEN"
+}
+
+Response: {
+  "address": "0xYourWalletAddress",
+  "transactions": [
+    {
+      "_id": "60f7b3b3b3b3b3b3b3b3b3b3",
+      "fromAddress": "0xYourWalletAddress",
+      "toAddress": "0xRecipientAddress",
+      "amount": "1.5",
+      "transactionHash": "0xTransactionHash",
+      "status": "confirmed",
+      "type": "send",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "totalPages": 3,
+    "totalTransactions": 25,
+    "hasNext": true,
+    "hasPrev": false
+  }
+}
+*/
+
+// 5. GET WALLET INFO
+/*
+GET /api/wallet/info
+Headers: {
+  "Authorization": "Bearer YOUR_JWT_TOKEN"
+}
+
+Response: {
+  "wallet": {
+    "id": "60f7b3b3b3b3b3b3b3b3b3b3",
+    "address": "0xYourWalletAddress",
+    "balance": "10.0",
+    "balanceWei": "10000000000000000000",
+    "network": "ganache",
+    "isActive": true,
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  "networkInfo": {
+    "networkId": 5777,
+    "currentGasPrice": "20 Gwei"
+  },
+  "stats": {
+    "totalTransactions": 25
+  }
+}
+*/
+
+// 6. VALIDATE ADDRESS
+/*
+GET /api/wallet/validate/0xAddressToValidate
+Headers: {
+  "Authorization": "Bearer YOUR_JWT_TOKEN"
+}
+
+Response: {
+  "address": "0xAddressToValidate",
+  "isValid": true,
+  "balance": "5.5"
+}
+*/
+
